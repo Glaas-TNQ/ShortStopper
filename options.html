@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShortStopper Settings</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 60px 20px;
+      margin: 0;
+    }
+    .container {
+      background: #1a1a2e;
+      border-radius: 16px;
+      padding: 36px 40px;
+      max-width: 500px;
+      width: 100%;
+      border: 1px solid #2a2a4a;
+    }
+    h1 {
+      color: #e94560;
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    p.subtitle {
+      color: #888;
+      margin: 0 0 28px;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #12121f;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #e94560;
+    }
+    button {
+      margin-top: 20px;
+      background: #e94560;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #c73652;
+    }
+    .saved {
+      color: #4caf50;
+      margin-left: 12px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .saved.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ShortStopper</h1>
+    <p class="subtitle">Configure the message shown when you open a YouTube Short.</p>
+    <label for="message">Popup message</label>
+    <textarea id="message"></textarea>
+    <div>
+      <button id="save">Save</button>
+      <span class="saved" id="status">Saved!</span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

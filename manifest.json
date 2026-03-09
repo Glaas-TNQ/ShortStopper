@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ShortStopper",
+  "version": "1.0",
+  "description": "Shows a warning popup when you navigate to YouTube Shorts.",
+  "permissions": ["storage", "activeTab", "tabs"],
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

@@ -1,0 +1,75 @@
+#shortstopper-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483647;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+#shortstopper-box {
+  background: #1a1a2e;
+  border: 2px solid #e94560;
+  border-radius: 16px;
+  padding: 40px 48px;
+  max-width: 480px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+}
+
+#shortstopper-box h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  color: #e94560;
+}
+
+#shortstopper-msg {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 28px;
+  color: #ccc;
+}
+
+#shortstopper-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+#shortstopper-back {
+  background: #e94560;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+#shortstopper-back:hover {
+  background: #c73652;
+}
+
+#shortstopper-continue {
+  background: transparent;
+  color: #888;
+  border: 1px solid #444;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#shortstopper-continue:hover {
+  color: #ccc;
+  border-color: #888;
+}
