@@ -13,6 +13,12 @@
       "run_at": "document_idle"
     }
   ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fahhh_KcgAXfs.mp3"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ],
   "icons": {
     "48": "icon48.png",
     "128": "icon128.png"

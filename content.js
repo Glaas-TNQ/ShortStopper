@@ -14,7 +14,13 @@ function checkUrl() {
 function showOverlay() {
   overlayVisible = true;
 
-  chrome.storage.sync.get({ message: "Hey! You're watching YouTube Shorts. Is this really how you want to spend your time?" }, (data) => {
+  const audio = new Audio(chrome.runtime.getURL("fahhh_KcgAXfs.mp3"));
+  audio.volume = 1.0;
+  audio.play();
+
+  const defaultMessage = "Hey! You're watching YouTube Shorts. Is this really how you want to spend your time?";
+
+  function createOverlay(message) {
     const overlay = document.createElement("div");
     overlay.id = "shortstopper-overlay";
     overlay.innerHTML = `
@@ -29,8 +35,7 @@ function showOverlay() {
     `;
     document.body.appendChild(overlay);
 
-    // Set text safely to avoid injection
-    document.getElementById("shortstopper-msg").textContent = data.message;
+    document.getElementById("shortstopper-msg").textContent = message;
 
     document.getElementById("shortstopper-back").addEventListener("click", () => {
       history.back();
@@ -39,7 +44,15 @@ function showOverlay() {
     document.getElementById("shortstopper-continue").addEventListener("click", () => {
       removeOverlay();
     });
-  });
+  }
+
+  if (chrome.storage && chrome.storage.sync) {
+    chrome.storage.sync.get({ message: defaultMessage }, (data) => {
+      createOverlay(data.message);
+    });
+  } else {
+    createOverlay(defaultMessage);
+  }
 }
 
 function removeOverlay() {
